@@ -1,0 +1,139 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+
+const links = [
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#portfolio', label: 'Portfolio' },
+  { href: '#proceso', label: 'Proceso' },
+  { href: '#contacto', label: 'Contacto' },
+];
+---
+
+<header
+  data-navbar
+  class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
+>
+  <div class="container-x">
+    <nav
+      class="mt-4 flex items-center justify-between rounded-full border border-transparent bg-transparent px-4 py-2.5 transition-all duration-300 [&[data-scrolled='true']]:border-neutral-soft [&[data-scrolled='true']]:bg-neutral-cream/80 [&[data-scrolled='true']]:shadow-soft [&[data-scrolled='true']]:backdrop-blur-md"
+      data-nav-pill
+    >
+      <Logo />
+
+      <ul class="hidden items-center gap-1 md:flex">
+        {links.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              class="rounded-full px-4 py-2 text-sm font-medium text-text-primary/80 transition-colors hover:bg-primary-deep/5 hover:text-text-primary"
+            >
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="hidden md:block">
+        <a href="#contacto" class="btn-primary">
+          Pedí tu cotización
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+
+      <button
+        type="button"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="inline-flex items-center justify-center rounded-full p-2.5 text-text-primary md:hidden"
+        data-menu-toggle
+      >
+        <Icon name="menu" size={22} />
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div
+  id="mobile-menu"
+  data-mobile-menu
+  class="fixed inset-0 z-[60] hidden flex-col bg-primary-deep text-text-inverse"
+  aria-hidden="true"
+>
+  <div class="container-x flex items-center justify-between py-5">
+    <Logo variant="light" />
+    <button
+      type="button"
+      aria-label="Cerrar menú"
+      class="inline-flex items-center justify-center rounded-full p-2.5 text-text-inverse"
+      data-menu-close
+    >
+      <Icon name="x" size={22} />
+    </button>
+  </div>
+  <div class="container-x flex flex-1 flex-col justify-between pb-12 pt-8">
+    <ul class="space-y-2">
+      {links.map((l, i) => (
+        <li>
+          <a
+            href={l.href}
+            class="block rounded-2xl border border-white/10 bg-white/5 px-6 py-5 font-display text-3xl font-semibold transition-colors hover:bg-white/10"
+            data-mobile-link
+            style={`transition-delay: ${i * 40}ms`}
+          >
+            <span class="font-mono text-sm text-accent-amber">{String(i + 1).padStart(2, '0')}</span>
+            <span class="ml-3">{l.label}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a href="#contacto" class="btn-primary-lg w-full" data-menu-close>
+      Pedí tu cotización
+      <Icon name="arrow-right" size={18} />
+    </a>
+  </div>
+</div>
+
+<script>
+  const navbar = document.querySelector('[data-navbar]');
+  const navPill = document.querySelector('[data-nav-pill]');
+  const toggle = document.querySelector('[data-menu-toggle]');
+  const closers = document.querySelectorAll('[data-menu-close]');
+  const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+
+  function onScroll() {
+    if (!navPill) return;
+    const scrolled = window.scrollY > 60;
+    navPill.setAttribute('data-scrolled', scrolled ? 'true' : 'false');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  function openMenu() {
+    if (!menu) return;
+    menu.classList.remove('hidden');
+    menu.classList.add('flex');
+    menu.setAttribute('aria-hidden', 'false');
+    toggle?.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu() {
+    if (!menu) return;
+    menu.classList.add('hidden');
+    menu.classList.remove('flex');
+    menu.setAttribute('aria-hidden', 'true');
+    toggle?.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  toggle?.addEventListener('click', openMenu);
+  closers.forEach((c) => c.addEventListener('click', closeMenu));
+  menu?.querySelectorAll('[data-mobile-link]').forEach((a) =>
+    a.addEventListener('click', closeMenu)
+  );
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
+  });
+</script>

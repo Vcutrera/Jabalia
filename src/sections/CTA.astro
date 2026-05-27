@@ -1,0 +1,75 @@
+---
+import Mascot from '../components/Mascot.astro';
+import Icon from '../components/Icon.astro';
+
+// TODO: reemplazar con número real (formato internacional sin +, sin espacios)
+const whatsappNumber = '5491100000000';
+const whatsappMsg = encodeURIComponent('¡Hola Jabalia! Me gustaría pedir una cotización.');
+const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMsg}`;
+---
+
+<section id="contacto" class="relative isolate overflow-hidden bg-primary-deep py-24 text-text-inverse grain-overlay sm:py-32">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+    <div
+      class="absolute left-1/2 top-1/2 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-30 blur-3xl"
+      style="background: radial-gradient(circle, rgba(245,158,11,0.45) 0%, rgba(245,158,11,0) 65%);"
+    ></div>
+  </div>
+
+  <div class="container-x relative z-10">
+    <div class="reveal grid items-center gap-10 lg:grid-cols-[1fr_auto]">
+      <div class="max-w-2xl">
+        <h2 class="h-section font-display font-bold">
+          ¿Listo para hacer crecer
+          <span class="text-accent-amber">tu negocio online?</span>
+        </h2>
+        <p class="lead mt-5 text-text-inverse/75">
+          Contanos tu proyecto. Te enviamos una propuesta clara, con plazos y presupuesto,
+          en menos de 48 horas hábiles.
+        </p>
+
+        <div class="mt-9 flex flex-wrap items-center gap-4">
+          <a href={whatsappUrl} target="_blank" rel="noopener" class="btn-primary-lg">
+            Pedí tu presupuesto gratis
+            <Icon name="arrow-right" size={18} />
+          </a>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-2 text-sm font-medium text-text-inverse/80 underline decoration-text-inverse/30 underline-offset-4 transition-colors hover:text-text-inverse hover:decoration-accent-amber"
+          >
+            <Icon name="message-circle" size={16} />
+            O escribinos por WhatsApp
+          </a>
+        </div>
+
+        <ul class="mt-10 grid gap-3 text-sm text-text-inverse/70 sm:grid-cols-3">
+          <li class="flex items-center gap-2">
+            <Icon name="check" size={14} className="text-accent-amber" />
+            Respuesta en 48hs
+          </li>
+          <li class="flex items-center gap-2">
+            <Icon name="check" size={14} className="text-accent-amber" />
+            Cotización sin cargo
+          </li>
+          <li class="flex items-center gap-2">
+            <Icon name="check" size={14} className="text-accent-amber" />
+            Sin compromiso
+          </li>
+        </ul>
+      </div>
+
+      <div class="hidden lg:block">
+        <div class="relative w-[260px]">
+          <div
+            aria-hidden="true"
+            class="absolute inset-0 -z-10 rounded-full"
+            style="background: radial-gradient(ellipse at center, rgba(245,158,11,0.2) 0%, rgba(245,158,11,0) 65%);"
+          ></div>
+          <Mascot size="md" interactive={true} ariaLabel="Mascota Jabalia" className="mx-auto !w-[260px] !h-[300px]" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

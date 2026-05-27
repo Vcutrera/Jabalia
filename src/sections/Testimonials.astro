@@ -1,0 +1,70 @@
+---
+import Icon from '../components/Icon.astro';
+
+const testimonials = [
+  {
+    text: 'Trabajar con Jabalia fue la mejor decisión que tomamos. Entendieron lo que necesitábamos desde la primera reunión y entregaron en tiempo y forma.',
+    name: 'Sofía Ríos',
+    role: 'Fundadora · Boréal Coffee',
+    color: '#F59E0B',
+  },
+  {
+    text: 'Pasamos de un sitio viejo y lento a una tienda online que nos vende todos los días. El soporte post-lanzamiento es excelente.',
+    name: 'Martín Acuña',
+    role: 'Director · Pampero Indumentaria',
+    color: '#10B981',
+  },
+  {
+    text: 'Profesionales de punta a punta. La calidad del diseño y el código está por encima de lo que esperábamos.',
+    name: 'Lucía Vergara',
+    role: 'CMO · Nordia Studio',
+    color: '#1E2A5E',
+  },
+];
+---
+
+<section class="section bg-neutral-cream">
+  <div class="container-x">
+    <div class="reveal flex flex-col items-start gap-4 md:max-w-2xl">
+      <span class="pill">
+        <span class="h-1.5 w-1.5 rounded-full bg-accent-amber"></span>
+        Testimonios
+      </span>
+      <h2 class="h-section font-display font-bold text-text-primary">
+        Lo que dicen
+        <span class="text-text-muted">nuestros clientes.</span>
+      </h2>
+    </div>
+
+    <ul class="mt-14 grid gap-5 md:grid-cols-3">
+      {testimonials.map((t, i) => (
+        <li
+          class="reveal flex flex-col rounded-3xl border border-neutral-soft bg-white/60 p-7"
+          style={`transition-delay: ${i * 100}ms`}
+        >
+          <div class="flex gap-1 text-accent-amber" aria-label="5 estrellas">
+            {Array.from({ length: 5 }).map(() => (
+              <Icon name="star" size={16} className="fill-current" />
+            ))}
+          </div>
+          <blockquote class="mt-5 flex-1 text-base leading-relaxed text-text-primary/90">
+            “{t.text}”
+          </blockquote>
+          <div class="mt-6 flex items-center gap-3 border-t border-neutral-soft pt-5">
+            <span
+              class="grid h-11 w-11 place-items-center rounded-full font-display text-sm font-semibold text-white"
+              style={`background: ${t.color};`}
+              aria-hidden="true"
+            >
+              {t.name.split(' ').map((n) => n[0]).join('')}
+            </span>
+            <div>
+              <div class="font-display text-sm font-semibold text-text-primary">{t.name}</div>
+              <div class="font-mono text-xs text-text-muted">{t.role}</div>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,103 @@
+---
+// Single global script that drives every <Mascot interactive /> on the page.
+// Eye tracking, click-to-jump, idle blink. Respects prefers-reduced-motion.
+---
+
+<script>
+  type Pupil = SVGCircleElement & { dataset: { homeX: string; homeY: string } };
+
+  function init() {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mascots = Array.from(document.querySelectorAll<SVGSVGElement>('[data-mascot]'));
+    if (!mascots.length) return;
+
+    // Cache pupil home positions and parent svg
+    const pupils = Array.from(document.querySelectorAll<Pupil>('[data-pupil], [data-pupil-shine]'));
+    const pupilData = pupils.map((p) => ({
+      el: p,
+      hx: parseFloat(p.dataset.homeX),
+      hy: parseFloat(p.dataset.homeY),
+      svg: p.closest('svg') as SVGSVGElement,
+      maxOffset: p.hasAttribute('data-pupil-shine') ? 3 : 4.5,
+    }));
+
+    let mouseX = 0;
+    let mouseY = 0;
+    let raf = 0;
+
+    function tick() {
+      raf = 0;
+      for (const d of pupilData) {
+        const rect = d.svg.getBoundingClientRect();
+        const vb = d.svg.viewBox.baseVal;
+        if (!vb.width || !vb.height) continue;
+        const sx = rect.width / vb.width;
+        const sy = rect.height / vb.height;
+        const cx = rect.left + d.hx * sx;
+        const cy = rect.top + d.hy * sy;
+        const dx = mouseX - cx;
+        const dy = mouseY - cy;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 0.5) {
+          d.el.style.transform = 'translate(0,0)';
+          continue;
+        }
+        const angle = Math.atan2(dy, dx);
+        // softer easing: faster when close, capped
+        const offset = Math.min(d.maxOffset, dist / 80);
+        const tx = Math.cos(angle) * offset;
+        const ty = Math.sin(angle) * offset;
+        d.el.style.transform = `translate(${tx}px, ${ty}px)`;
+      }
+    }
+
+    function schedule(x: number, y: number) {
+      mouseX = x;
+      mouseY = y;
+      if (!raf) raf = requestAnimationFrame(tick);
+    }
+
+    if (!reduce) {
+      window.addEventListener(
+        'mousemove',
+        (e) => schedule(e.clientX, e.clientY),
+        { passive: true }
+      );
+      window.addEventListener(
+        'touchmove',
+        (e) => {
+          const t = e.touches[0];
+          if (t) schedule(t.clientX, t.clientY);
+        },
+        { passive: true }
+      );
+    }
+
+    // Click to jump
+    for (const m of mascots) {
+      m.addEventListener('click', () => {
+        if (reduce) return;
+        m.classList.remove('is-jumping');
+        // force reflow to restart animation
+        void (m as unknown as HTMLElement).offsetWidth;
+        m.classList.add('is-jumping');
+        window.setTimeout(() => m.classList.remove('is-jumping'), 800);
+      });
+    }
+
+    // Idle blink (every 4–7s, randomized per mascot)
+    if (!reduce) {
+      for (const m of mascots) {
+        const blink = () => {
+          m.classList.add('is-blinking');
+          window.setTimeout(() => m.classList.remove('is-blinking'), 140);
+          window.setTimeout(blink, 4000 + Math.random() * 3000);
+        };
+        window.setTimeout(blink, 2000 + Math.random() * 2000);
+      }
+    }
+  }
+
+  if (document.readyState !== 'loading') init();
+  else document.addEventListener('DOMContentLoaded', init);
+</script>

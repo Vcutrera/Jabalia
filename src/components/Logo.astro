@@ -1,0 +1,23 @@
+---
+import Mascot from './Mascot.astro';
+
+interface Props {
+  variant?: 'dark' | 'light';
+  withMascot?: boolean;
+}
+
+const { variant = 'dark', withMascot = true } = Astro.props;
+const textColor = variant === 'dark' ? 'text-primary-deep' : 'text-text-inverse';
+---
+
+<a href="#top" class={`group inline-flex items-center gap-2.5 ${textColor}`} aria-label="Jabalia — Inicio">
+  {withMascot && (
+    <span class="relative inline-block transition-transform duration-300 group-hover:-rotate-6">
+      <Mascot size="sm" interactive={false} withBreath={false} ariaLabel="Logo Jabalia" />
+    </span>
+  )}
+  <span class="font-display text-lg font-semibold tracking-tight">
+    Jabalia
+    <span class="text-accent-amber">.</span>
+  </span>
+</a>

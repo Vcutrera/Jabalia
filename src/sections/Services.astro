@@ -1,0 +1,87 @@
+---
+import Icon from '../components/Icon.astro';
+
+const services = [
+  {
+    icon: 'zap',
+    title: 'Landing Pages',
+    desc: 'Sitios de una página optimizados para captar leads y vender un producto puntual.',
+    features: ['Diseño orientado a conversión', 'Formulario + WhatsApp', 'Animaciones y microinteracciones', 'Hosting + SSL incluido'],
+  },
+  {
+    icon: 'shopping-cart',
+    title: 'E-commerce',
+    desc: 'Tienda online completa con catálogo, carrito y pasarela de pagos integrada.',
+    features: ['MercadoPago / Stripe', 'Panel para cargar productos', 'Gestión de stock y envíos', 'Integración con redes'],
+  },
+  {
+    icon: 'briefcase',
+    title: 'Sitios corporativos',
+    desc: 'Web institucional clara y profesional que comunica tu propuesta de valor.',
+    features: ['Hasta 8 secciones', 'Blog opcional', 'Carga de contenido sencilla', 'Multi-idioma disponible'],
+  },
+  {
+    icon: 'cpu',
+    title: 'Software a medida',
+    desc: 'Aplicaciones web internas, dashboards y herramientas para tu operación.',
+    features: ['Análisis funcional', 'Diseño UX/UI', 'Backend + base de datos', 'Mantenimiento continuo'],
+  },
+  {
+    icon: 'search',
+    title: 'Posicionamiento SEO',
+    desc: 'Aparecé primero en Google cuando tus clientes te buscan.',
+    features: ['Auditoría técnica', 'Keywords y contenido', 'Schema markup', 'Reportes mensuales'],
+  },
+];
+---
+
+<section id="servicios" class="section bg-neutral-cream">
+  <div class="container-x">
+    <div class="reveal flex flex-col items-start gap-4 md:max-w-2xl">
+      <span class="pill">
+        <span class="h-1.5 w-1.5 rounded-full bg-accent-amber"></span>
+        Servicios
+      </span>
+      <h2 class="h-section font-display font-bold text-text-primary">
+        Todo lo que tu negocio necesita
+        <span class="text-text-muted">para crecer online.</span>
+      </h2>
+      <p class="lead max-w-xl text-text-muted">
+        Trabajamos con vos desde la idea inicial hasta el lanzamiento y soporte continuo.
+        Procesos claros, plazos cumplidos.
+      </p>
+    </div>
+
+    <ul class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((s, i) => (
+        <li
+          class="reveal group flex flex-col rounded-3xl border border-neutral-soft bg-white/40 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-accent-amber/40 hover:bg-white hover:shadow-soft-lg"
+          style={`transition-delay: ${i * 60}ms`}
+        >
+          <span class="inline-grid h-12 w-12 place-items-center rounded-2xl bg-accent-amber/15 text-accent-amber transition-colors group-hover:bg-accent-amber group-hover:text-primary-deep">
+            <Icon name={s.icon as any} size={22} />
+          </span>
+          <h3 class="mt-5 font-display text-xl font-semibold text-text-primary">{s.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-text-muted">{s.desc}</p>
+          <ul class="mt-5 space-y-2.5 text-sm">
+            {s.features.map((f) => (
+              <li class="flex items-start gap-2.5 text-text-primary/80">
+                <span class="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-accent-amber/20 text-accent-amber">
+                  <Icon name="check" size={11} strokeWidth={2.5} />
+                </span>
+                {f}
+              </li>
+            ))}
+          </ul>
+          <a
+            href="#contacto"
+            class="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-amber transition-all hover:gap-2.5"
+          >
+            Saber más
+            <Icon name="arrow-right" size={14} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

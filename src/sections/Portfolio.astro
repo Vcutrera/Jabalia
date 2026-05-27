@@ -1,0 +1,143 @@
+---
+import Icon from '../components/Icon.astro';
+
+interface Project {
+  name: string;
+  rubro: string;
+  category: 'comercios' | 'servicios' | 'moda' | 'tech' | 'inmobiliaria';
+  url: string;
+  bg: string;
+  fg: string;
+  accent: string;
+}
+
+const projects: Project[] = [
+  { name: 'Boréal Coffee', rubro: 'Cafetería de especialidad', category: 'comercios', url: '#', bg: '#1A2238', fg: '#FBBF24', accent: '#FAF7F2' },
+  { name: 'Nordia Studio', rubro: 'Estudio creativo', category: 'tech', url: '#', bg: '#F5EFE3', fg: '#0B1437', accent: '#F59E0B' },
+  { name: 'Verde Inmobiliaria', rubro: 'Inmuebles premium', category: 'inmobiliaria', url: '#', bg: '#1F3A33', fg: '#EBE3D2', accent: '#F59E0B' },
+  { name: 'Pampero Indumentaria', rubro: 'Indumentaria outdoor', category: 'moda', url: '#', bg: '#2A1B14', fg: '#F1DDB7', accent: '#F59E0B' },
+  { name: 'Lumen Studio', rubro: 'Diseño de iluminación', category: 'servicios', url: '#', bg: '#0B1437', fg: '#FAF7F2', accent: '#FBBF24' },
+  { name: 'Mercado & Co.', rubro: 'Almacén orgánico', category: 'comercios', url: '#', bg: '#FAF1D9', fg: '#3D2A0E', accent: '#0B1437' },
+  { name: 'Casa Roja', rubro: 'Restaurante', category: 'comercios', url: '#', bg: '#3F1311', fg: '#F4E4D0', accent: '#F59E0B' },
+  { name: 'Astilleros del Sur', rubro: 'Construcción náutica', category: 'servicios', url: '#', bg: '#0E2A3F', fg: '#FAF7F2', accent: '#F59E0B' },
+  { name: 'Vela Norte', rubro: 'Plataforma SaaS', category: 'tech', url: '#', bg: '#161D2E', fg: '#E8E3D9', accent: '#FBBF24' },
+];
+
+const filters = [
+  { key: 'todos', label: 'Todos' },
+  { key: 'comercios', label: 'Comercios' },
+  { key: 'servicios', label: 'Servicios' },
+  { key: 'moda', label: 'Moda' },
+  { key: 'tech', label: 'Tech' },
+  { key: 'inmobiliaria', label: 'Inmobiliaria' },
+];
+---
+
+<section id="portfolio" class="section bg-neutral-cream border-t border-neutral-soft">
+  <div class="container-x">
+    <div class="reveal flex flex-col items-start gap-4 md:max-w-2xl">
+      <span class="pill">
+        <span class="h-1.5 w-1.5 rounded-full bg-accent-amber"></span>
+        Portfolio
+      </span>
+      <h2 class="h-section font-display font-bold text-text-primary">
+        Algunos proyectos que
+        <span class="text-text-muted">nos enorgullecen.</span>
+      </h2>
+    </div>
+
+    {/* Filters */}
+    <div class="reveal mt-10 flex flex-wrap gap-2" role="tablist" aria-label="Filtros de portfolio">
+      {filters.map((f, i) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={i === 0 ? 'true' : 'false'}
+          data-filter={f.key}
+          class="rounded-full border border-neutral-soft bg-white/40 px-4 py-2 text-sm font-medium text-text-muted transition-all hover:border-text-primary/30 hover:text-text-primary aria-selected:border-primary-deep aria-selected:bg-primary-deep aria-selected:text-text-inverse"
+        >
+          {f.label}
+        </button>
+      ))}
+    </div>
+
+    <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-portfolio-grid>
+      {projects.map((p, i) => (
+        <li
+          class="reveal"
+          data-category={p.category}
+          style={`transition-delay: ${(i % 6) * 60}ms`}
+        >
+          <a
+            href={p.url}
+            class="group block overflow-hidden rounded-3xl border border-neutral-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-soft-lg"
+          >
+            <div
+              class="relative aspect-[4/3] overflow-hidden"
+              style={`background: ${p.bg}; color: ${p.fg};`}
+            >
+              {/* Mockup: laptop + mobile */}
+              <svg viewBox="0 0 400 300" class="absolute inset-0 h-full w-full" aria-hidden="true">
+                {/* Laptop */}
+                <g transform="translate(60 60)">
+                  <rect x="0" y="0" width="240" height="150" rx="8" fill="currentColor" opacity="0.08"/>
+                  <rect x="8" y="8" width="224" height="134" rx="4" fill={p.fg} opacity="0.12"/>
+                  <rect x="20" y="20" width="80" height="6" rx="3" fill={p.accent}/>
+                  <rect x="20" y="34" width="160" height="4" rx="2" fill={p.fg} opacity="0.4"/>
+                  <rect x="20" y="44" width="120" height="4" rx="2" fill={p.fg} opacity="0.3"/>
+                  <rect x="20" y="64" width="50" height="22" rx="11" fill={p.accent}/>
+                  <rect x="80" y="64" width="60" height="22" rx="11" fill={p.fg} opacity="0.15"/>
+                  <rect x="20" y="98" width="200" height="36" rx="4" fill={p.fg} opacity="0.18"/>
+                  <rect x="-20" y="150" width="280" height="6" rx="3" fill="currentColor" opacity="0.18"/>
+                </g>
+                {/* Phone */}
+                <g transform="translate(265 130)">
+                  <rect x="0" y="0" width="80" height="140" rx="12" fill="currentColor" opacity="0.1"/>
+                  <rect x="5" y="5" width="70" height="130" rx="8" fill={p.fg} opacity="0.14"/>
+                  <rect x="14" y="18" width="40" height="4" rx="2" fill={p.accent}/>
+                  <rect x="14" y="28" width="52" height="3" rx="1.5" fill={p.fg} opacity="0.35"/>
+                  <rect x="14" y="35" width="36" height="3" rx="1.5" fill={p.fg} opacity="0.3"/>
+                  <rect x="14" y="50" width="52" height="30" rx="4" fill={p.fg} opacity="0.18"/>
+                  <rect x="14" y="86" width="52" height="14" rx="7" fill={p.accent}/>
+                  <rect x="14" y="106" width="36" height="3" rx="1.5" fill={p.fg} opacity="0.3"/>
+                  <rect x="14" y="114" width="44" height="3" rx="1.5" fill={p.fg} opacity="0.3"/>
+                </g>
+              </svg>
+
+              {/* Hover overlay */}
+              <div class="absolute inset-0 flex items-end bg-primary-deep/0 p-5 opacity-0 transition-all duration-300 group-hover:bg-primary-deep/85 group-hover:opacity-100">
+                <span class="inline-flex items-center gap-2 text-sm font-semibold text-text-inverse">
+                  Ver sitio
+                  <Icon name="arrow-right" size={16} />
+                </span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between bg-white px-5 py-4">
+              <div>
+                <h3 class="font-display text-base font-semibold text-text-primary">{p.name}</h3>
+                <p class="font-mono text-xs uppercase tracking-wider text-text-muted">{p.rubro}</p>
+              </div>
+              <Icon name="arrow-right" size={18} className="text-text-muted transition-all group-hover:translate-x-0.5 group-hover:text-accent-amber" />
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const items = document.querySelectorAll<HTMLLIElement>('[data-portfolio-grid] [data-category]');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter ?? 'todos';
+      buttons.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+      items.forEach((li) => {
+        const matches = filter === 'todos' || li.dataset.category === filter;
+        li.style.display = matches ? '' : 'none';
+      });
+    });
+  });
+</script>

@@ -1,0 +1,80 @@
+---
+import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-neutral-cream border-t border-neutral-soft">
+  <div class="container-x py-16">
+    <div class="grid gap-12 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <Logo />
+        <p class="mt-5 max-w-xs text-sm leading-relaxed text-text-muted">
+          Agencia digital con base en Argentina. Diseño y desarrollo web,
+          e-commerce y software a medida.
+        </p>
+        <div class="mt-6 flex gap-3">
+          <a href="#" aria-label="Instagram" class="grid h-10 w-10 place-items-center rounded-full border border-neutral-soft text-text-muted transition-all hover:border-accent-amber hover:text-accent-amber">
+            <Icon name="instagram" size={18} />
+          </a>
+          <a href="#" aria-label="LinkedIn" class="grid h-10 w-10 place-items-center rounded-full border border-neutral-soft text-text-muted transition-all hover:border-accent-amber hover:text-accent-amber">
+            <Icon name="linkedin" size={18} />
+          </a>
+          <a href="#" aria-label="GitHub" class="grid h-10 w-10 place-items-center rounded-full border border-neutral-soft text-text-muted transition-all hover:border-accent-amber hover:text-accent-amber">
+            <Icon name="github" size={18} />
+          </a>
+        </div>
+      </div>
+
+      <div class="md:col-span-2">
+        <h3 class="font-mono text-xs uppercase tracking-wider text-text-muted">Navegación</h3>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a href="#servicios" class="text-text-primary/80 hover:text-accent-amber">Servicios</a></li>
+          <li><a href="#portfolio" class="text-text-primary/80 hover:text-accent-amber">Portfolio</a></li>
+          <li><a href="#proceso" class="text-text-primary/80 hover:text-accent-amber">Proceso</a></li>
+          <li><a href="#contacto" class="text-text-primary/80 hover:text-accent-amber">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-3">
+        <h3 class="font-mono text-xs uppercase tracking-wider text-text-muted">Servicios</h3>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a href="#servicios" class="text-text-primary/80 hover:text-accent-amber">Landing Pages</a></li>
+          <li><a href="#servicios" class="text-text-primary/80 hover:text-accent-amber">E-commerce</a></li>
+          <li><a href="#servicios" class="text-text-primary/80 hover:text-accent-amber">Software a medida</a></li>
+          <li><a href="#servicios" class="text-text-primary/80 hover:text-accent-amber">Posicionamiento SEO</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-3">
+        <h3 class="font-mono text-xs uppercase tracking-wider text-text-muted">Contacto</h3>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li class="flex items-start gap-2.5 text-text-primary/80">
+            <Icon name="mail" size={16} className="mt-0.5 text-text-muted" />
+            <a href="mailto:hola@jabalia.com.ar" class="hover:text-accent-amber">hola@jabalia.com.ar</a>
+          </li>
+          <li class="flex items-start gap-2.5 text-text-primary/80">
+            <Icon name="phone" size={16} className="mt-0.5 text-text-muted" />
+            <!-- TODO: reemplazar con número real -->
+            <a href="tel:+5491100000000" class="hover:text-accent-amber">+54 9 11 0000-0000</a>
+          </li>
+          <li class="flex items-start gap-2.5 text-text-muted">
+            <Icon name="map-pin" size={16} className="mt-0.5" />
+            Buenos Aires, Argentina
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-14 flex flex-col items-start justify-between gap-4 border-t border-neutral-soft pt-6 sm:flex-row sm:items-center">
+      <p class="text-xs text-text-muted">
+        © {year} Jabalia. Todos los derechos reservados.
+      </p>
+      <ul class="flex flex-wrap gap-6 text-xs text-text-muted">
+        <li><a href="#" class="hover:text-text-primary">Política de privacidad</a></li>
+        <li><a href="#" class="hover:text-text-primary">Términos y condiciones</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import MascotScripts from '../components/MascotScripts.astro';
+import WhatsAppFAB from '../components/WhatsAppFAB.astro';
+
+import Hero from '../sections/Hero.astro';
+import TrustBar from '../sections/TrustBar.astro';
+import Services from '../sections/Services.astro';
+import Comparison from '../sections/Comparison.astro';
+import Process from '../sections/Process.astro';
+import Portfolio from '../sections/Portfolio.astro';
+import Benefits from '../sections/Benefits.astro';
+import Testimonials from '../sections/Testimonials.astro';
+import CTA from '../sections/CTA.astro';
+import Footer from '../sections/Footer.astro';
+---
+
+<Layout>
+  <Navbar />
+  <main id="main">
+    <Hero />
+    <TrustBar />
+    <Services />
+    <Comparison />
+    <Process />
+    <Portfolio />
+    <Benefits />
+    <Testimonials />
+    <CTA />
+  </main>
+  <Footer />
+  <WhatsAppFAB />
+  <MascotScripts />
+</Layout>

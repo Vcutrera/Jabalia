@@ -1,0 +1,24 @@
+---
+const logos = [
+  'Nordia', 'Mercado&Co', 'Astilleros', 'Lumen', 'Patagonia Studio', 'Vela Norte',
+  'Casa Roja', 'Pampero', 'Verde Studio', 'Boréal',
+];
+const doubled = [...logos, ...logos];
+---
+
+<section class="border-y border-neutral-soft bg-neutral-cream py-10">
+  <div class="container-x">
+    <p class="text-center font-mono text-xs uppercase tracking-[0.2em] text-text-muted">
+      Confían en nosotros
+    </p>
+    <div class="relative mt-6 overflow-hidden" style="mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);">
+      <div class="marquee-track flex w-max items-center gap-12 py-2">
+        {doubled.map((name) => (
+          <span class="font-display text-2xl font-semibold tracking-tight text-text-muted/60 transition-colors hover:text-text-primary">
+            {name}<span class="text-accent-amber">·</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

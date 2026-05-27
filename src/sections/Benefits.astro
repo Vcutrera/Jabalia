@@ -1,0 +1,29 @@
+---
+import Icon from '../components/Icon.astro';
+
+const benefits = [
+  { icon: 'trending-up', title: 'Más ventas', desc: 'Sitios pensados para que tus visitas se conviertan en clientes.' },
+  { icon: 'sparkles', title: 'Mejor imagen', desc: 'Una identidad digital sólida que comunica profesionalismo.' },
+  { icon: 'zap', title: 'Velocidad y SEO', desc: 'Carga rápida y optimización para aparecer primero en Google.' },
+  { icon: 'smartphone', title: '100% Responsive', desc: 'Se ve perfecto en celular, tablet y escritorio.' },
+];
+---
+
+<section class="bg-neutral-soft/40 py-20 sm:py-24">
+  <div class="container-x">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {benefits.map((b, i) => (
+        <div
+          class="reveal flex flex-col gap-3 rounded-2xl border border-neutral-soft bg-neutral-cream/70 p-6 transition-all hover:border-accent-amber/30 hover:bg-neutral-cream"
+          style={`transition-delay: ${i * 80}ms`}
+        >
+          <span class="inline-grid h-10 w-10 place-items-center rounded-xl bg-accent-amber/15 text-accent-amber">
+            <Icon name={b.icon as any} size={20} />
+          </span>
+          <h3 class="font-display text-lg font-semibold text-text-primary">{b.title}</h3>
+          <p class="text-sm leading-relaxed text-text-muted">{b.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,77 @@
+---
+const steps = [
+  {
+    num: '01',
+    title: 'Descubrimiento',
+    desc: 'Conversamos para entender tu negocio, tus objetivos y a quién querés llegar.',
+  },
+  {
+    num: '02',
+    title: 'Diseño',
+    desc: 'Wireframes y dirección visual. Validás antes de que toquemos una línea de código.',
+  },
+  {
+    num: '03',
+    title: 'Desarrollo',
+    desc: 'Código limpio, rápido y mobile-first. Te mostramos avances semanales.',
+  },
+  {
+    num: '04',
+    title: 'Lanzamiento',
+    desc: 'Deploy, capacitación y soporte. Quedás listo para crecer.',
+  },
+];
+---
+
+<section id="proceso" class="section bg-neutral-cream">
+  <div class="container-x">
+    <div class="reveal flex flex-col items-start gap-4 md:max-w-2xl">
+      <span class="pill">
+        <span class="h-1.5 w-1.5 rounded-full bg-accent-amber"></span>
+        Proceso
+      </span>
+      <h2 class="h-section font-display font-bold text-text-primary">
+        Cuatro pasos.
+        <span class="text-text-muted">Sin sorpresas.</span>
+      </h2>
+      <p class="lead max-w-xl text-text-muted">
+        Un proceso simple y transparente, con entregas claras en cada etapa.
+      </p>
+    </div>
+
+    {/* Desktop horizontal timeline */}
+    <div class="relative mt-16 hidden lg:block">
+      <div class="absolute left-0 right-0 top-7 h-px bg-gradient-to-r from-transparent via-neutral-soft to-transparent"></div>
+      <ol class="relative grid grid-cols-4 gap-6">
+        {steps.map((s, i) => (
+          <li class="reveal" style={`transition-delay: ${i * 100}ms`}>
+            <div class="flex items-center gap-3">
+              <span class="grid h-14 w-14 place-items-center rounded-full border border-neutral-soft bg-neutral-cream font-mono text-base font-semibold text-accent-amber shadow-soft">
+                {s.num}
+              </span>
+              <span class="h-px flex-1 bg-neutral-soft"></span>
+            </div>
+            <h3 class="mt-6 font-display text-xl font-semibold text-text-primary">{s.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-text-muted">{s.desc}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    {/* Mobile vertical timeline */}
+    <ol class="mt-12 space-y-8 lg:hidden">
+      {steps.map((s, i) => (
+        <li class="reveal relative pl-16" style={`transition-delay: ${i * 80}ms`}>
+          <span class="absolute left-0 top-0 grid h-12 w-12 place-items-center rounded-full border border-neutral-soft bg-neutral-cream font-mono text-sm font-semibold text-accent-amber shadow-soft">
+            {s.num}
+          </span>
+          {i < steps.length - 1 && (
+            <span class="absolute left-6 top-12 h-full w-px -translate-x-1/2 bg-neutral-soft" aria-hidden="true"></span>
+          )}
+          <h3 class="font-display text-xl font-semibold text-text-primary">{s.title}</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-text-muted">{s.desc}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

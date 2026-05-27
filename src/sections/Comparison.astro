@@ -1,0 +1,93 @@
+---
+import Icon from '../components/Icon.astro';
+
+const landing = {
+  badge: 'Para captar clientes',
+  title: 'Landing Page',
+  desc: 'Una página única, enfocada en un objetivo: que el visitante te contacte o compre un producto.',
+  features: [
+    'Ideal para servicios profesionales y campañas',
+    'Lista en 1–2 semanas',
+    'Costo accesible para empezar',
+    'Optimizada para Google Ads y redes',
+  ],
+  cta: 'Quiero una landing',
+  icon: 'zap',
+};
+
+const ecommerce = {
+  badge: 'Para vender online',
+  title: 'E-commerce',
+  desc: 'Una tienda completa con catálogo, carrito de compras y cobros automáticos 24/7.',
+  features: [
+    'Productos ilimitados y variantes',
+    'MercadoPago, Stripe, transferencia',
+    'Gestión de stock y envíos',
+    'Panel para vos, sin tocar código',
+  ],
+  cta: 'Quiero una tienda',
+  icon: 'shopping-cart',
+};
+---
+
+<section class="section bg-primary-deep text-text-inverse grain-overlay">
+  <div class="container-x">
+    <div class="reveal mx-auto max-w-3xl text-center">
+      <span class="pill-dark mx-auto">
+        <span class="h-1.5 w-1.5 rounded-full bg-accent-amber"></span>
+        Te ayudamos a decidir
+      </span>
+      <h2 class="h-section mt-5 font-display font-bold">
+        ¿Landing Page o
+        <span class="text-accent-amber">E-commerce</span>?
+      </h2>
+      <p class="lead mt-5 text-text-inverse/70">
+        Cada negocio necesita una solución distinta. Comparamos las dos opciones más comunes
+        para que elijas la que más te conviene.
+      </p>
+    </div>
+
+    <div class="reveal relative mt-16 grid items-stretch gap-6 lg:grid-cols-2">
+      {/* VS pill */}
+      <div class="pointer-events-none absolute left-1/2 top-1/2 z-20 hidden -translate-x-1/2 -translate-y-1/2 lg:block">
+        <span class="grid h-16 w-16 place-items-center rounded-full border border-accent-amber/40 bg-primary-deep font-mono text-sm font-bold text-accent-amber shadow-amber">
+          VS
+        </span>
+      </div>
+
+      {[landing, ecommerce].map((opt, i) => (
+        <article
+          class="group relative flex flex-col rounded-3xl border border-white/10 bg-white/[0.04] p-8 transition-all duration-300 hover:border-accent-amber/40 hover:bg-white/[0.07] sm:p-10"
+          style={`transition-delay: ${i * 80}ms`}
+        >
+          <div class="flex items-center justify-between">
+            <span class="pill-dark">{opt.badge}</span>
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-accent-amber/15 text-accent-amber transition-all group-hover:scale-110 group-hover:bg-accent-amber group-hover:text-primary-deep">
+              <Icon name={opt.icon as any} size={22} />
+            </span>
+          </div>
+          <h3 class="mt-6 font-display text-3xl font-semibold sm:text-4xl">{opt.title}</h3>
+          <p class="mt-3 text-base text-text-inverse/70">{opt.desc}</p>
+          <ul class="mt-7 flex-1 space-y-3 text-sm">
+            {opt.features.map((f) => (
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-accent-amber text-primary-deep">
+                  <Icon name="check" size={13} strokeWidth={2.5} />
+                </span>
+                <span class="text-text-inverse/90">{f}</span>
+              </li>
+            ))}
+          </ul>
+          <a href="#contacto" class="btn-primary mt-9 self-start">
+            {opt.cta}
+            <Icon name="arrow-right" size={16} />
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <p class="reveal mt-10 text-center text-sm text-text-inverse/55">
+      ¿No estás seguro/a? <a href="#contacto" class="text-accent-amber underline decoration-accent-amber/40 underline-offset-4 hover:decoration-accent-amber">Hablemos sin compromiso</a> y te ayudamos a decidir.
+    </p>
+  </div>
+</section>
